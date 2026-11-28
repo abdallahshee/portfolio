@@ -70,10 +70,9 @@ export default function Header() {
   }
 
   const navigationClass = (active: boolean) =>
-    `relative rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-200 ${
-      active
-        ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-400'
-        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
+    `relative rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-200 ${active
+      ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-400'
+      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
     }`
 
   const ThemeToggle = ({ mobile = false }: { mobile?: boolean }) => (
@@ -101,14 +100,14 @@ export default function Header() {
       download="Abdallah-Shee-Resume.pdf"
       className={
         mobile
-          ? 'flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-indigo-700'
-          : 'inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-indigo-700 hover:shadow-md'
+          ? "flex w-full items-center justify-center gap-2 rounded-xl bg-teal-600 px-4 py-3 text-sm font-semibold text-white shadow-sm shadow-teal-600/20 transition-all hover:bg-teal-700 dark:bg-blue-600 dark:text-white dark:hover:bg-blue-500"
+          : "inline-flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-teal-600/20 transition-all hover:-translate-y-0.5 hover:bg-teal-700 hover:shadow-md dark:bg-blue-600 dark:text-white dark:hover:bg-blue-500"
       }
     >
       <Download size={16} />
       Download Resume
     </a>
-  )
+  );
 
   return (
     <>
@@ -220,11 +219,10 @@ export default function Header() {
                     href={link.href}
                     onClick={() => setOpened(false)}
                     aria-current={active ? 'page' : undefined}
-                    className={`flex items-center justify-between rounded-lg px-4 py-3 text-sm font-medium transition-colors ${
-                      active
+                    className={`flex items-center justify-between rounded-lg px-4 py-3 text-sm font-medium transition-colors ${active
                         ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-400'
                         : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
-                    }`}
+                      }`}
                   >
                     {link.label}
                     <ArrowUpRight size={15} className="opacity-50" />

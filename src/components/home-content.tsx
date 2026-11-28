@@ -1,7 +1,7 @@
 
 "use client";
 
-import BrandHome from "@/components/brand-home";
+// import BrandHome from "@/components/brand-home";
 import { Button, Paper, ThemeIcon } from "@mantine/core";
 import Link from "next/link";
 import {
@@ -17,6 +17,7 @@ import {
   Workflow,
 } from "lucide-react";
 import type { ReactNode } from "react";
+import BrandHome from "./brand-home";
 
 const BUSINESS_PROBLEMS = [
   {
