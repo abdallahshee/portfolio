@@ -1,7 +1,6 @@
 
 import {
   ActionIcon,
-  Anchor,
   Divider,
   Group,
   SimpleGrid,

@@ -1,14 +1,11 @@
 
 import type { Project } from "@/server/project.functions";
 import {
-  ArrowUpRight,
-  CheckCircle2,
+
   ExternalLink,
   Github,
   Layers3,
-  Users,
-  UserRound,
-  BriefcaseBusiness,
+
   Code2,
 } from "lucide-react";
 import {
