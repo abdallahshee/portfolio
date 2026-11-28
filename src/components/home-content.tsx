@@ -1,216 +1,234 @@
-'use client'
 
-import BrandHome from '@/components/brand-home'
-import { Button, Paper, ThemeIcon } from '@mantine/core'
-import Link from 'next/link'
+"use client";
+
+import BrandHome from "@/components/brand-home";
+import { Button, Paper, ThemeIcon } from "@mantine/core";
+import Link from "next/link";
 import {
-  FolderKanban, Mail,
-  CheckCircle,
+  ArrowRight,
+  BarChart3,
+  Building2,
+  CheckCircle2,
+  ClipboardCheck,
+  FileCheck2,
+  Mail,
   MonitorSmartphone,
-  Server,
-  GitBranch,
-} from 'lucide-react'
-import { useEffect, useState, type ReactNode } from 'react'
+  ShoppingCart,
+  Workflow,
+} from "lucide-react";
+import type { ReactNode } from "react";
 
-type TypingPhase = 'typingName' | 'typingRole' | 'deleting'
-
-function useCoordinatedTyping(
-  name: string,
-  roleWords: string[],
+const BUSINESS_PROBLEMS = [
   {
-    nameTypingSpeed = 80, roleTypingSpeed = 80, namePause = 400, rolePause = 1600, deletingSpeed = 40,
-  } = {}
-) {
-  const [phase, setPhase] = useState<TypingPhase>('typingName')
-  const [typedName, setTypedName] = useState('')
-  const [typedRole, setTypedRole] = useState('')
-  const [roleIndex, setRoleIndex] = useState(0)
-
-  useEffect(() => {
-    const currentRole = roleWords[roleIndex % roleWords.length]
-    let timeout: ReturnType<typeof setTimeout>
-
-    if (phase === 'typingName') {
-      if (typedName.length < name.length) {
-        timeout = setTimeout(() => setTypedName(name.slice(0, typedName.length + 1)), nameTypingSpeed)
-      } else {
-        timeout = setTimeout(() => setPhase('typingRole'), namePause)
-      }
-    } else if (phase === 'typingRole') {
-      if (typedRole.length < currentRole.length) {
-        timeout = setTimeout(() => setTypedRole(currentRole.slice(0, typedRole.length + 1)), roleTypingSpeed)
-      } else {
-        timeout = setTimeout(() => setPhase('deleting'), rolePause)
-      }
-    } else if (phase === 'deleting') {
-      if (typedRole.length > 0) {
-        timeout = setTimeout(() => {
-          setTypedRole((prev) => prev.slice(0, -1))
-        }, deletingSpeed)
-      } else {
-        setRoleIndex((i) => i + 1)
-        setPhase('typingRole')
-      }
-    }
-
-    return () => clearTimeout(timeout)
-  }, [phase, typedName, typedRole, roleIndex, name, roleWords, nameTypingSpeed, roleTypingSpeed, namePause, rolePause, deletingSpeed])
-
-  return { typedName, typedRole, phase }
-}
-
-const CORE_SKILLS = {
-  Frontend: {
-    color: "#3B82F6",
-    icon: MonitorSmartphone,
-    skills: ["TypeScript", "React 19", "Zustand", "NextJS (App Router)", "Tailwind CSS"],
+    icon: Workflow,
+    title: "Manual & Repetitive Processes",
+    description:
+      "Businesses lose valuable time handling tasks manually. I build solutions that automate workflows, reduce repetitive work and make everyday operations more efficient.",
   },
-  Backend: {
-    color: "#22C55E",
-    icon: Server,
-    skills: ["TypeScript", "REST APIs", "Drizzle ORM","Python (FastAPI)", "PostgreSQL"],
+  {
+    icon: Building2,
+    title: "Disconnected Operations",
+    description:
+      "When departments, records and business processes operate independently, coordination becomes difficult. I develop centralized systems that bring essential operations together.",
   },
-  DevOps: {
-    color: "#F97316",
-    icon: GitBranch,
-    skills: [
-      "Docker & Containerization",
-      "Git & GitHub",
-      "Vercel Deployment Pipelines",
-      "AWS Lambda (Serverless)",
-    ],
+  {
+    icon: BarChart3,
+    title: "Limited Operational Visibility",
+    description:
+      "Without reliable records and timely reports, management decisions become harder. I build reporting systems that provide clearer visibility into business activities and performance.",
   },
-}
+  {
+    icon: ShoppingCart,
+    title: "Inefficient Customer Experiences",
+    description:
+      "Complicated purchasing processes and fragmented customer experiences can affect sales. I develop digital platforms that simplify product discovery, ordering and payments.",
+  },
+  {
+    icon: ClipboardCheck,
+    title: "Poor Record Management",
+    description:
+      "Scattered information makes tracking activities and maintaining accountability difficult. I create structured systems for managing records, monitoring activities and accessing information.",
+  },
+  {
+    icon: FileCheck2,
+    title: "Complex Business Workflows",
+    description:
+      "Business requirements, integrations and compliance processes can introduce unnecessary complexity. I develop software that connects systems and simplifies these workflows.",
+  },
+];
 
-const ROLE_WORDS = [
-  'Rock-Solid Architecture', 'Systems That Scale', 'APIs You Can Trust', 'Thoughtful, Polished UI/UX',
-]
+const APPROACH = [
+  {
+    number: "01",
+    title: "Understand the Problem",
+    description:
+      "I start by understanding the business, its existing processes, operational challenges and what needs to improve.",
+  },
+  {
+    number: "02",
+    title: "Design the Solution",
+    description:
+      "I translate business requirements into practical software solutions, prioritizing usability, reliability and the actual needs of users.",
+  },
+  {
+    number: "03",
+    title: "Build & Integrate",
+    description:
+      "I develop the solution, connect relevant services and integrate it into the workflows where it creates value.",
+  },
+  {
+    number: "04",
+    title: "Deliver & Improve",
+    description:
+      "I test, deploy and refine the solution to ensure it works reliably and continues to address the business problem.",
+  },
+];
 
-export default function HomeContent({ children }: { children: ReactNode }) {
-  const { typedName, typedRole } = useCoordinatedTyping("Turning Complexity to Clarity", ROLE_WORDS)
-
+export default function HomeContent({
+  children,
+}: {
+  children: ReactNode;
+}) {
   return (
-    <div className="w-full space-y-12 sm:space-y-14 md:space-y-16">
+    <main className="w-full space-y-20 pb-8 sm:space-y-24">
+
       {/* HERO */}
-      <section className="pt-4">
-        <div className="grid items-center gap-10 lg:grid-cols-[4fr_1fr] lg:gap-6">
-          <div className="max-w-7xl">
-            <div className="flex flex-col gap-6">
-              <div>
-                <h3 className="text-xl font-semibold leading-tight tracking-tight text-slate-900 sm:text-4xl md:text-5xl dark:text-white">
-                
-                  <span className="bg-linear-to-r from-teal-400 via-indigo-400 to-blue-400 bg-clip-text text-transparent">
-                    {typedName}
-                  </span>
-                </h3>
+      <section className="pt-6">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.5fr_1fr]">
 
-                <p className="mt-3 text-base font-semibold text-slate-600 sm:text-2xl dark:text-slate-400">
-                  <span className="font-semibold">For </span>
-                  <span className="text-green-700 dark:text-white">
-                    {typedRole}
-                    <span className="animate-pulse"> |</span>
-                  </span>
-                </p>
+          <div className="space-y-7">
+            <div className="space-y-4">
+              <div className="inline-flex items-center gap-2 rounded-full border border-green-200 bg-green-50 px-3 py-1.5 text-xs font-semibold text-green-800 dark:border-green-900 dark:bg-green-950/40 dark:text-green-400">
+                <span className="h-2 w-2 rounded-full bg-green-500" />
+                Full-Stack Software Developer · Nairobi, Kenya
               </div>
 
-              <p className="max-w-3xl text-base leading-8 text-slate-600 sm:text-lg dark:text-slate-400">
-                I'm a Full-Stack Software Developer based in Nairobi, Kenya 🇰🇪,
-                passionate about building scalable web applications that transform
-                complex business requirements into intuitive, reliable digital
-                experiences. From responsive React and Next.js frontends to secure
-                APIs and well-architected databases, I create maintainable software
-                focused on performance, usability, and long-term business value.
+              <h1 className="max-w-3xl text-4xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5xl lg:text-6xl dark:text-white">
+                Turning Business Challenges Into{" "}
+                <span className="bg-linear-to-r from-teal-500 via-indigo-500 to-blue-500 bg-clip-text text-transparent">
+                  Practical Software Solutions.
+                </span>
+              </h1>
+
+              <p className="max-w-2xl text-base leading-8 text-slate-600 sm:text-lg dark:text-slate-400">
+                I build software that helps businesses streamline operations,
+                reduce manual work, improve accountability and deliver better
+                customer experiences. My focus is understanding real business
+                challenges and turning them into reliable digital solutions
+                that make everyday work easier and more effective.
               </p>
+            </div>
 
-              <div className="flex flex-wrap justify-center gap-3 sm:justify-start">
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <Link href="/#projects" className="w-full sm:w-auto">
+                <Button
+                  color="orange"
+                  size="md"
+                  radius="md"
+                  fullWidth
+                  rightSection={<ArrowRight size={17} />}
+                >
+                  Explore My Work
+                </Button>
+              </Link>
 
-                <Link href="/connect" className="w-full sm:w-48">
-                  <Button
-                    size="md"
-                    radius="sm"
-                    fullWidth
-                    variant="filled"
-                    color="orange"
-                    rightSection={<Mail size={18} />}
-                  >
-                    Let's Connect
-                  </Button>
-                </Link>
-              </div>
+              <Link href="/connect" className="w-full sm:w-auto">
+                <Button
+                  color="gray"
+                  variant="outline"
+                  size="md"
+                  radius="md"
+                  fullWidth
+                  leftSection={<Mail size={17} />}
+                >
+                  Let's Connect
+                </Button>
+              </Link>
+            </div>
+
+            <div className="flex flex-wrap gap-x-6 gap-y-3 border-t border-slate-200 pt-5 text-sm text-slate-600 dark:border-slate-700 dark:text-slate-400">
+              <span className="flex items-center gap-2">
+                <CheckCircle2 size={16} className="text-green-600" />
+                Business-focused development
+              </span>
+              <span className="flex items-center gap-2">
+                <CheckCircle2 size={16} className="text-green-600" />
+                Practical problem solving
+              </span>
             </div>
           </div>
 
+          {/* PROFILE */}
           <div className="flex justify-center lg:justify-end">
-            <div style={{ animation: "float-avatar 6s ease-in-out infinite" }} className="relative h-65 w-65 sm:h-80 sm:w-80">
-              <div className="h-full w-full overflow-hidden rounded-full border border-slate-700/50 shadow-2xl">
-                <img src="/images/projects/profile.jpg" alt="Abdallah Shee" className="h-full w-full object-cover" />
-              </div>
-              <div className="absolute -bottom-6 left-1/2 z-20 w-full -translate-x-1/2">
-                <div className="w-full rounded-xl bg-green-700 px-0 py-3 backdrop-blur">
-                  <BrandHome />
+            <div className="w-full max-w-sm">
+              <div className="relative mx-auto aspect-square max-w-[320px]">
+                <div className="absolute inset-0 rounded-[2rem] bg-linear-to-br from-teal-400 via-indigo-500 to-blue-500 opacity-20 blur-2xl" />
+
+                <div className="relative h-full overflow-hidden rounded-[2rem] border border-slate-200 shadow-2xl dark:border-slate-700">
+                  <img
+                    src="/images/projects/profile.jpg"
+                    alt="Abdallah Shee - Full-Stack Software Developer"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+
+                <div className="absolute -bottom-5 left-1/2 w-[90%] -translate-x-1/2">
+                  <div className="rounded-xl bg-green-800 px-3 py-3 shadow-xl">
+                    <BrandHome />
+                  </div>
                 </div>
               </div>
             </div>
           </div>
+
         </div>
       </section>
 
-      {/* TECH STACK */}
-      <section className="space-y-6">
-        <div>
-          <h2 className="title2">Core Stack</h2>
-          <p className="mt-2 text-sm leading-7 text-slate-600 sm:mt-3 sm:text-base dark:text-slate-400">
-            These are some of the core technologies I use to design, build, and deploy modern software.
-            While they don't represent my complete skill set, they reflect the tools I rely on most to
-            deliver scalable, secure, and maintainable applications. I continuously expand my expertise
-            by learning new technologies and frameworks, always selecting the right tool for the problem
-            rather than following trends, with a strong focus on clean architecture, performance, and
-            long-term maintainability.
+      {/* BUSINESS PROBLEMS */}
+      <section className="space-y-8">
+        <div className="mx-auto max-w-3xl space-y-3 text-center">
+          <span className="text-sm font-bold uppercase tracking-widest text-teal-600 dark:text-teal-400">
+            Understanding the challenges
+          </span>
+
+          <h2 className="title2">
+            Business Problems I Help Solve
+          </h2>
+
+          <p className="text-base leading-8 text-slate-600 dark:text-slate-400">
+            Good software starts with understanding what is not working.
+            I focus on identifying operational challenges and developing
+            solutions that address the underlying problems.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {Object.entries(CORE_SKILLS).map(([category, group]) => (
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {BUSINESS_PROBLEMS.map((problem) => (
             <Paper
-              key={category}
+              key={problem.title}
               withBorder
               radius="lg"
               p="lg"
-              className="flex h-full flex-col border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg dark:border-slate-700 dark:bg-slate-800/60"
+              className="h-full border-slate-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg dark:border-slate-700 dark:bg-slate-800/60"
             >
-              <div className="flex h-full flex-col gap-4">
-                <div className="flex items-center gap-3">
-                  <ThemeIcon
-                    size={42}
-                    radius="md"
-                    variant="light"
-                    style={{
-                      color: group.color,
-                      backgroundColor: `${group.color}20`,
-                    }}
-                  >
-                    <group.icon size={20} />
-                  </ThemeIcon>
+              <div className="space-y-4">
+                <ThemeIcon
+                  size={48}
+                  radius="md"
+                  variant="light"
+                  color="teal"
+                >
+                  <problem.icon size={23} />
+                </ThemeIcon>
 
-                  <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-50">
-                    {category}
+                <div className="space-y-2">
+                  <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+                    {problem.title}
                   </h3>
-                </div>
 
-                <div className="flex flex-1 flex-col gap-2.5">
-                  {group.skills.map((skill) => (
-                    <div
-                      key={skill}
-                      className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400"
-                    >
-                      <CheckCircle
-                        size={14}
-                        className="shrink-0"
-                        style={{ color: group.color }}
-                      />
-                      <span>{skill}</span>
-                    </div>
-                  ))}
+                  <p className="text-sm leading-7 text-slate-600 dark:text-slate-400">
+                    {problem.description}
+                  </p>
                 </div>
               </div>
             </Paper>
@@ -218,63 +236,214 @@ export default function HomeContent({ children }: { children: ReactNode }) {
         </div>
       </section>
 
-      {/* PROJECTS */}
-      <div id="projects" className="w-full scroll-mt-20">
-        {children}
-      </div>
+      {/* SOLUTIONS */}
+      <section className="space-y-8">
+        <div className="mx-auto max-w-3xl space-y-3 text-center">
+          <span className="text-sm font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
+            From challenges to solutions
+          </span>
 
-      {/* CTA */}
-      <section id="contact" className="mx-auto w-full scroll-mt-20">
-        <Paper
-          radius="24px"
-          withBorder
-          shadow="sm"
-          className="relative overflow-hidden border border-slate-200/70 bg-linear-to-br from-white via-indigo-50 to-blue-50 px-4 py-8 sm:px-8 sm:py-12 lg:px-12 lg:py-14 dark:border-slate-700 dark:from-slate-900 dark:via-slate-900 dark:to-slate-800"
-        >
-          <div className="flex flex-col items-center gap-4">
-            <h2 className="title3 bg-linear-to-r from-teal-500 via-indigo-500 to-blue-500 bg-clip-text text-center text-transparent">
-              Looking for a Full-Stack Developer?
-            </h2>
-            <p className="max-w-2xl px-1 text-center text-base leading-8 text-slate-600 sm:text-lg dark:text-slate-400">
-              I'm actively seeking full-stack software developer opportunities.
-              Take a look at what I've built, and let's talk about how I can contribute to your team / project.
-            </p>
-            <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:justify-center">
-              <Link
-                href="/connect"
-                className="w-full sm:min-w-50 sm:flex-1"
+          <h2 className="title2">
+            How I Create Business Value
+          </h2>
+
+          <p className="text-base leading-8 text-slate-600 dark:text-slate-400">
+            I develop practical digital solutions that help organizations
+            improve the way they work, serve customers and manage their
+            resources.
+          </p>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            {
+              icon: Workflow,
+              title: "Workflow Automation",
+              description:
+                "Replace repetitive manual tasks with structured digital workflows that improve efficiency and consistency.",
+            },
+            {
+              icon: MonitorSmartphone,
+              title: "Centralized Management",
+              description:
+                "Bring business records, activities and operational processes into one accessible management platform.",
+            },
+            {
+              icon: BarChart3,
+              title: "Reporting & Insights",
+              description:
+                "Make operational information easier to track, review and use when making business decisions.",
+            },
+            {
+              icon: ShoppingCart,
+              title: "Digital Commerce",
+              description:
+                "Create online shopping experiences that simplify product discovery, ordering and payment.",
+            },
+            {
+              icon: FileCheck2,
+              title: "Business Integrations",
+              description:
+                "Connect existing services and business systems to simplify information exchange and processes.",
+            },
+            {
+              icon: ClipboardCheck,
+              title: "Accountability Systems",
+              description:
+                "Improve record keeping, activity monitoring and resource tracking through structured applications.",
+            },
+          ].map((solution) => (
+            <div
+              key={solution.title}
+              className="flex gap-4 rounded-xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-700 dark:bg-slate-800/40"
+            >
+              <ThemeIcon
+                variant="light"
+                color="indigo"
+                size={42}
+                radius="md"
+                className="shrink-0"
               >
+                <solution.icon size={20} />
+              </ThemeIcon>
+
+              <div className="space-y-1.5">
+                <h3 className="font-bold text-slate-900 dark:text-white">
+                  {solution.title}
+                </h3>
+
+                <p className="text-sm leading-6 text-slate-600 dark:text-slate-400">
+                  {solution.description}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* PROJECTS */}
+      <section
+        id="projects"
+        className="w-full scroll-mt-20 space-y-4"
+      >
+        <div className="mx-auto max-w-3xl space-y-3 text-center">
+          <span className="text-sm font-bold uppercase tracking-widest text-teal-600 dark:text-teal-400">
+            Practical experience
+          </span>
+
+          <h2 className="title2">
+            Solutions Built Around Real-World Problems
+          </h2>
+
+          <p className="text-base leading-8 text-slate-600 dark:text-slate-400">
+            Explore projects where I have applied software development
+            to address business needs, simplify operations and improve
+            digital experiences.
+          </p>
+        </div>
+
+        {children}
+      </section>
+
+      {/* APPROACH */}
+      <section className="space-y-8">
+        <div className="mx-auto max-w-3xl space-y-3 text-center">
+          <span className="text-sm font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
+            My approach
+          </span>
+
+          <h2 className="title2">
+            Understanding the Problem Before Building the Solution
+          </h2>
+
+          <p className="text-base leading-8 text-slate-600 dark:text-slate-400">
+            Effective software development is not just about writing
+            code. It is about understanding people, processes and
+            business objectives, then delivering a solution that
+            addresses them.
+          </p>
+        </div>
+
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {APPROACH.map((step) => (
+            <Paper
+              key={step.number}
+              withBorder
+              radius="lg"
+              p="lg"
+              className="border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800/60"
+            >
+              <div className="space-y-4">
+                <span className="text-3xl font-extrabold text-teal-600/40 dark:text-teal-400/40">
+                  {step.number}
+                </span>
+
+                <div className="space-y-2">
+                  <h3 className="font-bold text-slate-900 dark:text-white">
+                    {step.title}
+                  </h3>
+
+                  <p className="text-sm leading-7 text-slate-600 dark:text-slate-400">
+                    {step.description}
+                  </p>
+                </div>
+              </div>
+            </Paper>
+          ))}
+        </div>
+      </section>
+
+      {/* FINAL CTA */}
+      <section id="contact" className="scroll-mt-20">
+        <Paper
+          radius="2xl"
+          withBorder
+          className="relative overflow-hidden border-slate-200 bg-linear-to-br from-slate-50 via-indigo-50 to-teal-50 px-5 py-12 sm:px-10 sm:py-16 dark:border-slate-700 dark:from-slate-900 dark:via-slate-900 dark:to-slate-800"
+        >
+          <div className="relative mx-auto max-w-3xl space-y-5 text-center">
+            <span className="text-sm font-bold uppercase tracking-widest text-teal-700 dark:text-teal-400">
+              Let's work together
+            </span>
+
+            <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+              Have a Business Challenge That Software Could Solve?
+            </h2>
+
+            <p className="text-base leading-8 text-slate-600 sm:text-lg dark:text-slate-400">
+              Whether you are looking to improve existing operations,
+              automate business processes or build a new digital product,
+              I would be glad to discuss how I can contribute.
+            </p>
+
+            <div className="flex flex-col justify-center gap-3 pt-3 sm:flex-row">
+              <Link href="/connect" className="w-full sm:w-auto">
                 <Button
-                  variant="filled"
                   color="orange"
-                  size="sm"
-                  radius="sm"
-                  leftSection={<Mail size={18} />}
+                  size="md"
+                  radius="md"
                   fullWidth
+                  rightSection={<ArrowRight size={17} />}
                 >
-                  Let's Connect
+                  Start a Conversation
                 </Button>
               </Link>
 
-              <Link
-                href="/#projects"
-                className="w-full sm:min-w-50 sm:flex-1"
-              >
+              <Link href="/#projects" className="w-full sm:w-auto">
                 <Button
                   variant="outline"
-                  color="blue"
-                  size="sm"
-                  radius="sm"
-                  leftSection={<FolderKanban size={18} />}
+                  color="indigo"
+                  size="md"
+                  radius="md"
                   fullWidth
                 >
-                  View Projects
+                  Explore My Projects
                 </Button>
               </Link>
             </div>
           </div>
         </Paper>
       </section>
-    </div>
-  )
+
+    </main>
+  );
 }

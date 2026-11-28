@@ -1,106 +1,162 @@
-import type { Project } from '@/server/project.functions'
-import { Badge, Button, Card, Divider, Image } from '@mantine/core'
+
+import type { Project } from "@/server/project.functions";
 import {
-  CalendarDays,
-  Code2,
+  ArrowUpRight,
+  CheckCircle2,
   ExternalLink,
-  FolderKanban,
   Github,
-  RefreshCw,
-  User,
+  Layers3,
   Users,
-} from 'lucide-react'
-import moment from 'moment'
+  UserRound,
+  BriefcaseBusiness,
+  Code2,
+} from "lucide-react";
+import {
+  Badge,
+  Button,
+  Card,
+  Divider,
+  Image,
+} from "@mantine/core";
 
 interface ProjectCardProps {
-  project: Project
+  project: Project;
 }
 
 export const ProjectCard = ({ project }: ProjectCardProps) => {
-  const isRecent = moment().diff(moment(project.createdAt), 'days') <= 28
-  const technologies = project.technologies ?? []
+  const technologies = project.technologies ?? [];
 
   return (
     <Card
       shadow="sm"
-      padding="lg"
+      padding={0}
       radius="lg"
       withBorder
-      className="w-full"
+      className="group w-full overflow-hidden border-slate-200 bg-white transition-all duration-300 hover:shadow-xl dark:border-slate-700 dark:bg-slate-800/60"
     >
-      <div className="flex flex-col gap-6 lg:flex-row">
-        {/* IMAGE */}
-        <div className="lg:w-80 lg:shrink-0">
+      <div className="grid lg:grid-cols-[0.85fr_1.4fr]">
+
+        {/* PROJECT IMAGE */}
+        <div className="relative min-h-60 overflow-hidden bg-slate-100 dark:bg-slate-900 lg:min-h-full">
           {project.imageUrl ? (
-            <div className="flex h-55 w-full items-center justify-center overflow-hidden rounded-lg bg-slate-100 dark:bg-slate-800 lg:h-full">
-              <Image
-                src={project.imageUrl}
-                alt={project.title ?? 'Project image'}
-                fit="contain"
-                className="h-full w-full"
-              />
-            </div>
+            <Image
+              src={project.imageUrl}
+              alt={`${project.title} project preview`}
+              fit="contain"
+              className="h-full w-full transition-transform duration-500 group-hover:scale-[1.02]"
+            />
           ) : (
-            <div className="flex h-55 w-full flex-col items-center justify-center gap-2 rounded-lg bg-slate-100 text-slate-400 dark:bg-slate-800 lg:h-full">
-              <FolderKanban size={32} />
-              <span className="text-sm">No image available</span>
+            <div className="flex min-h-60 items-center justify-center">
+              <Layers3 size={48} className="text-slate-400" />
             </div>
           )}
+
+          <div className="absolute left-4 top-4">
+            <Badge
+              color="dark"
+              variant="filled"
+              radius="sm"
+              size="lg"
+            >
+              {project.isContributor
+                ? "Collaborative Project"
+                : "Independent Project"}
+            </Badge>
+          </div>
         </div>
 
-        {/* CONTENT */}
-        <div className="flex min-w-0 flex-1 flex-col gap-4">
-          {/* TITLE + BADGES */}
-          <div className="min-w-0">
-            <h3 className="truncate text-xl font-semibold text-slate-900 dark:text-slate-50">
+        {/* PROJECT DETAILS */}
+        <div className="flex min-w-0 flex-col gap-5 p-5 sm:p-7">
+
+          {/* TITLE */}
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">
+                Business Solution
+              </span>
+            </div>
+
+            <h3 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-white">
               {project.title}
             </h3>
 
-            <div className="mt-2 flex flex-wrap items-center gap-2">
-              {isRecent && (
-                <Badge size="sm" radius="xl" color="teal" variant="filled">
-                  New
-                </Badge>
-              )}
-              {project.isContributor ? (
-                <Badge variant="light" color="grape" radius="md" size="sm" leftSection={<Users size={11} />}>
-                  Collaborative Project
-                </Badge>
-              ) : (
-                <Badge variant="light" color="teal" radius="md" size="sm" leftSection={<User size={11} />}>
-                  Solo Project
-                </Badge>
-              )}
-            </div>
+            <p className="text-sm leading-7 text-slate-600 dark:text-slate-400">
+              {project.description}
+            </p>
           </div>
 
-   
-          <p className="text-sm leading-7 text-slate-600 dark:text-slate-400">
-            {project.description}
-          </p>
+          {/* BUSINESS VALUE */}
+          {/* <div className="space-y-3">
+            <div className="flex items-center gap-2">
+              <BriefcaseBusiness
+                size={16}
+                className="text-teal-600 dark:text-teal-400"
+              />
 
-          {/* DATES */}
-          <div className="flex flex-wrap gap-x-8 gap-y-2 text-xs text-slate-500 dark:text-slate-400">
-            <div className="flex items-center gap-1.5">
-              <CalendarDays size={13} className="shrink-0" />
-              Created {moment(project.createdAt).format('D MMMM YYYY')}
+              <h4 className="text-sm font-bold text-slate-900 dark:text-slate-100">
+                Business Value
+              </h4>
             </div>
-            <div className="flex items-center gap-1.5">
-              <RefreshCw size={13} className="shrink-0" />
-              Updated {moment(project.updatedAt).fromNow()}
-            </div>
-          </div>
 
-          {/* TECH STACK */}
+            <p className="text-sm leading-7 text-slate-600 dark:text-slate-400">
+              {project.description}
+            </p>
+          </div> */}
+
+          {/* CONTRIBUTION */}
+          {/* <div className="flex items-start gap-3 rounded-lg bg-slate-50 p-4 dark:bg-slate-900/60">
+            {project.isContributor ? (
+              <Users size={17} className="mt-0.5 shrink-0 text-indigo-600 dark:text-indigo-400" />
+            ) : (
+              <UserRound size={17} className="mt-0.5 shrink-0 text-indigo-600 dark:text-indigo-400" />
+            )}
+
+            <div className="space-y-1">
+              <h4 className="text-sm font-semibold text-slate-900 dark:text-white">
+                {project.isContributor
+                  ? "My Contribution"
+                  : "Independent Development"}
+              </h4>
+
+              <p className="text-xs leading-6 text-slate-600 dark:text-slate-400">
+                {project.isContributor
+                  ? "Contributed to the development of this solution as part of a collaborative development effort."
+                  : "Independently developed this solution, taking responsibility for its implementation and delivery."}
+              </p>
+            </div>
+          </div> */}
+
+
+          {/* PRIMARY TECHNOLOGIES */}
           {technologies.length > 0 && (
-            <div className="flex flex-col gap-2">
-              <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                <Code2 size={13} />
-                Core stack Used
+            <div className="space-y-3">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2">
+                  <Code2
+                    size={15}
+                    className="text-teal-600 dark:text-teal-400"
+                  />
+
+                  <p className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                    Core Technologies
+                  </p>
+                </div>
+
+                <span className="text-[10px] font-medium uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                  Primary Stack
+                </span>
               </div>
+
               <div className="flex flex-wrap gap-2">
                 {technologies.map((tech, index) => (
-                  <Badge key={`${tech}-${index}`} radius="xl" variant="light" color="blue" size="sm">
+                  <Badge
+                    key={`${tech}-${index}`}
+                    radius="md"
+                    variant="light"
+                    color="teal"
+                    size="md"
+                    className="border border-teal-500/10 font-semibold"
+                  >
                     {tech}
                   </Badge>
                 ))}
@@ -108,44 +164,44 @@ export const ProjectCard = ({ project }: ProjectCardProps) => {
             </div>
           )}
 
-          <Divider />
 
-          {/* LINKS */}
-          <div className="flex flex-wrap gap-2">
-            {project.githubUrl && (
-              <Button
-                component="a"
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                radius="md"
-                variant="filled"
-                color="blue"
-                size="sm"
-                leftSection={<Github size={14} />}
-              >
-                Source Code
-              </Button>
-            )}
+          <Divider className="mt-auto" />
 
+          {/* PROJECT LINKS */}
+          <div className="flex flex-wrap items-center gap-3">
             {project.liveUrl && (
               <Button
                 component="a"
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                color="teal"
                 radius="md"
-                variant="filled"
-                color="green"
                 size="sm"
-                leftSection={<ExternalLink size={14} />}
+                rightSection={<ExternalLink size={15} />}
               >
-                Live Site
+                View Live Project
+              </Button>
+            )}
+
+            {project.githubUrl && (
+              <Button
+                component="a"
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                color="gray"
+                variant="outline"
+                radius="md"
+                size="sm"
+                leftSection={<Github size={15} />}
+              >
+                Source Code
               </Button>
             )}
           </div>
         </div>
       </div>
     </Card>
-  )
-}
+  );
+};

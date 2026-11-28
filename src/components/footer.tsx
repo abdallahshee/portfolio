@@ -1,169 +1,215 @@
-'use client'
 
 import {
-  Group,
-  Stack,
+  ActionIcon,
   Anchor,
   Divider,
-  ActionIcon,
-  Image,
+  Group,
   SimpleGrid,
-} from "@mantine/core"
+  Stack,
+} from '@mantine/core'
+
 import {
+  ArrowUpRight,
   Github,
   Linkedin,
   Mail,
+  MapPin,
   Phone,
-  Home,
-  Folder
-} from "lucide-react"
-import Link from "next/link"
-import { useRouter } from "next/navigation"
-import Brand from "./brand"
+  MessageCircle,
+} from 'lucide-react'
 
-const links = [
-  { label: "Home", href: "/", icon: Home },
-  { label: "Projects", href: "/#projects", icon: Folder },
+import Link from 'next/link'
+import Brand from './brand'
+
+
+const navigationLinks = [
+  { label: 'Home', href: '/' },
+  { label: 'Projects', href: '/#projects' },
+  { label: 'Contact', href: '/connect' },
+]
+
+const socialLinks = [
+  {
+    label: 'GitHub',
+    href: 'https://github.com/abdallahshee',
+    icon: Github,
+  },
+  {
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/abdallahshee',
+    icon: Linkedin,
+  },
 ]
 
 export default function Footer() {
-  const router = useRouter()
-
   return (
-    <footer className="border-t border-slate-200 bg-gradient-to-b from-white to-slate-50 dark:border-slate-800 dark:from-slate-950 dark:to-slate-900">
-      <div className="container mx-auto w-full max-w-full px-4 py-12 sm:px-6 md:px-8 lg:py-16">
+    <footer className="mt-auto border-t border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-950">
+      <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-14">
 
-        {/* ── TOP SECTION ── */}
-        <SimpleGrid cols={{ base: 1, sm: 2, lg: 4 }} spacing={{ base: 'xl', lg: '2xl' }}>
-
-          {/* ── Identity ── */}
+        <SimpleGrid
+          cols={{ base: 1, sm: 2, lg: 4 }}
+          spacing={{ base: 'xl', lg: '2xl' }}
+        >
+          {/* Professional identity */}
           <Stack gap="md">
-            <Link href="/" className="inline-block w-fit">
-              <Image
-                src="/images/projects/profile.jpg"
-                alt="Abdallah Shee"
-                w={60}
-                h={60}
-                radius="md"
-                fit="cover"
-                className="transition-opacity duration-200 hover:opacity-80"
-              />
-            </Link>
-            <Stack gap={4}>
+            <Link href="/" aria-label="Go to homepage" className="w-fit">
               <Brand />
-              {/* <div className="text-sm text-slate-500 dark:text-slate-400">
-                Nairobi, Kenya 🇰🇪
-              </div> */}
+            </Link>
+
+            <p className="max-w-xs text-sm leading-7 text-slate-600 dark:text-slate-400">
+              Building practical software solutions that streamline
+              business operations, simplify workflows, and improve
+              digital experiences.
+            </p>
+
+            <Group gap="xs">
+              {socialLinks.map(({ label, href, icon: Icon }) => (
+                <ActionIcon
+                  key={label}
+                  component="a"
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Visit my ${label} profile`}
+                  title={label}
+                  variant="light"
+                  color="gray"
+                  radius="md"
+                  size="lg"
+                  className="transition-colors hover:text-indigo-500"
+                >
+                  <Icon size={17} />
+                </ActionIcon>
+              ))}
+            </Group>
+          </Stack>
+
+{/* Navigation */}
+<Stack gap="md">
+  <h3 className="text-xs font-semibold uppercase tracking-widest text-slate-900 dark:text-slate-200">
+    Explore
+  </h3>
+
+  <Stack gap="sm">
+    {navigationLinks.map((link) => (
+      <Link
+        key={link.href}
+        href={link.href}
+        className="w-fit text-sm text-slate-600 transition-colors hover:text-indigo-500 dark:text-slate-400 dark:hover:text-indigo-400"
+      >
+        {link.label}
+      </Link>
+    ))}
+  </Stack>
+</Stack>
+
+          {/* Contact information */}
+          <Stack gap="md">
+            <h3 className="text-xs font-semibold uppercase tracking-widest text-slate-900 dark:text-slate-200">
+              Get in Touch
+            </h3>
+
+            <Stack gap="sm">
+              <Group gap="sm" wrap="nowrap" align="flex-start">
+                <Mail
+                  size={16}
+                  className="mt-0.5 shrink-0 text-indigo-500"
+                />
+                <Link
+                  href="mailto:abdallahshee664@email.com"
+                  // underline="never"
+                  className="break-all text-sm text-slate-600 hover:text-indigo-500 dark:text-slate-400"
+                >
+                  abdallahshee664@email.com
+                </Link>
+              </Group>
+
+              <Group gap="sm" wrap="nowrap" align="center">
+                <Phone
+                  size={16}
+                  className="shrink-0 text-indigo-500"
+                />
+                <Link
+                  href="tel:+254796515302"
+                  // underline="never"
+                  className="text-sm text-slate-600 hover:text-indigo-500 dark:text-slate-400"
+                >
+                  +254 796 515 302
+                </Link>
+              </Group>
+
+              <Group gap="sm" wrap="nowrap" align="center">
+                <MapPin
+                  size={16}
+                  className="shrink-0 text-indigo-500"
+                />
+                <span className="text-sm text-slate-600 dark:text-slate-400">
+                  Nairobi, Kenya
+                </span>
+              </Group>
+
+              <Link
+                href="https://wa.me/254796515302"
+                target="_blank"
+                rel="noopener noreferrer"
+                // underline="never"
+                className="mt-1 flex w-fit items-center gap-2 text-sm font-medium text-indigo-600 transition-colors hover:text-indigo-500 dark:text-indigo-400"
+              >
+                <MessageCircle size={15} />
+                Chat on WhatsApp
+                <ArrowUpRight size={14} />
+              </Link>
             </Stack>
           </Stack>
 
-          {/* ── Explore ── */}
-          <Stack gap="sm">
-            <div className="mb-1 text-xs font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500">
-              Explore
-            </div>
-            {links.map((link) => {
-              const Icon = link.icon
-              return (
-                <Anchor
-                  key={link.href}
-                  component={Link}
-                  href={link.href}
-                  style={{ display: 'flex', alignItems: 'center', gap: '8px' }}
-                  className="text-sm text-slate-600 transition-colors hover:text-indigo-500 dark:text-slate-400 dark:hover:text-indigo-400"
-                >
-                  <Icon size={14} className="shrink-0" />
-                  <span>{link.label}</span>
-                </Anchor>
-              )
-            })}
-          </Stack>
+          {/* Availability */}
+          <Stack gap="md">
+            <h3 className="text-xs font-semibold uppercase tracking-widest text-slate-900 dark:text-slate-200">
+              Opportunities
+            </h3>
 
-          {/* ── Contact ── */}
-          <Stack gap="sm">
-            <div className="mb-1 text-xs font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500">
-              Contacts
-            </div>
-            <Group gap="xs" wrap="nowrap" align="flex-start" className="min-w-0">
-              <Phone size={14} className="mt-0.5 shrink-0 text-indigo-400" />
-              <span className="min-w-0 break-words text-sm text-slate-600 dark:text-slate-400">
-                +254 796 515 302
-              </span>
-            </Group>
-            <Group gap="xs" wrap="nowrap" align="flex-start" className="min-w-0">
-              <Mail size={14} className="mt-0.5 shrink-0 text-indigo-400" />
-              <span className="min-w-0 break-all text-sm text-slate-600 dark:text-slate-400">
-                abdallahshee664@email.com
-              </span>
-            </Group>
+            <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+              <Group gap="xs" align="center">
+                <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                <span className="text-xs font-medium text-emerald-600 dark:text-emerald-400">
+                  Open to opportunities
+                </span>
+              </Group>
 
-            <Group gap="xs" mt="xs">
-              <ActionIcon
-                component="a"
-                href="https://github.com/abdallahshee"
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="light"
-                color="dark"
-                radius="md"
-                size="md"
+              <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-400">
+                Interested in full-time software development roles
+                and opportunities to build useful software products.
+              </p>
+
+              <Link
+                // component={Link}
+                href="/connect"
+                // underline="never"
+                className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-indigo-600 transition-colors hover:text-indigo-500 dark:text-indigo-400"
               >
-                <Github size={14} />
-              </ActionIcon>
-              <ActionIcon
-                component="a"
-                href="https://linkedin.com/in/abdallahshee"
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="light"
-                color="blue"
-                radius="md"
-                size="md"
-              >
-                <Linkedin size={16} />
-              </ActionIcon>
-              <ActionIcon
-                onClick={() => router.push("/connect")}
-                variant="light"
-                color="indigo"
-                radius="md"
-                size="md"
-              >
-                <Mail size={14} />
-              </ActionIcon>
-            </Group>
-          </Stack>
-
-          {/* ── Availability ── */}
-          <Stack gap="sm">
-            <div className="mb-1 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500">
-              <span className="h-3 w-3 shrink-0 animate-pulse rounded-full bg-green-500" />
-              Availability
+                Let's Connect
+                <ArrowUpRight size={15} />
+              </Link>
             </div>
-            <p className="text-md leading-relaxed text-slate-600 dark:text-slate-400">
-              Open to software developer opportunities.
-            </p><Anchor
-              component={Link}
-              href="/connect"
-              c="orange.5"
-              className="text-sm font-medium transition-colors hover:text-orange-700"
-            >
-              Let's Connect →
-            </Anchor>
-
           </Stack>
-
         </SimpleGrid>
 
-        <Divider my="xl" />
+        <Divider
+          my="xl"
+          color="var(--mantine-color-default-border)"
+        />
 
-        {/* ── BOTTOM ── */}
-        <Group justify="center">
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            © {new Date().getFullYear()} Abdallah Shee. All rights reserved.
+        {/* Footer bottom */}
+        <div className="flex flex-col items-center justify-between gap-3 text-center sm:flex-row sm:text-left">
+          <p className="text-xs leading-6 text-slate-500 dark:text-slate-400">
+            © {new Date().getFullYear()} Abdallah Shee.
+            All rights reserved.
           </p>
-        </Group>
 
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            Designed and developed with purpose.
+          </p>
+        </div>
       </div>
     </footer>
   )

@@ -1,106 +1,103 @@
-export const data =
-    [
-        {
-            "id": "0zzEPEQAmVjNQ5AnrflSeE4V",
-            "title": "Azone Appliances",
-            "slug": "azone-appliances",
-            "description": "AZone Appliances is an e-commerce platform for electronic appliances from multiple brands, giving customers an easy way to browse, compare, and purchase products online without the usual hassle. The app integrates secure M-Pesa payments, real-time order notifications, and Google Maps so shoppers can easily locate nearby physical stores, all while staying connected to the company internal systems for accurate, up-to-date product availability, pricing, and brand information across the entire catalog of appliances. Every showroom draws stock and pricing from one synchronized catalog.",
-            "image_url": "/images/projects/azone-appliances.jpg",
-            "live_url": "https://azone.co.ke/",
-            "created_at": "2026-03-20 09:50:16.850651",
-            "updated_at": "2026-03-20 09:50:16.850651",
-            "github_url": null,
-            "technologies": [
-                "Meteorjs",
-                "javascript",
-                "mongodb",
-                "daraja api",
-                "material ui",
-                "bootstrap",
-                "formik"
-            ],
-            "is_contributor": true
-        },
-        {
-            "id": "7kHhlvCJ6VZT_DK9aIoKFAE2",
-            "title": "Mika Appliances",
-            "slug": "mika-appliances",
-            "description": "Mika eCommerce is a full-featured online platform built for a company with multiple physical showrooms, letting customers browse products, pay securely via M-Pesa, and locate the nearest showroom on an interactive map. It connects directly with the company's internal systems so orders, payments, and notifications stay in sync in real time, giving customers a smooth, modern way to shop without needing to call or visit in person first. Built to stay reliable under real shopping traffic and concurrent checkouts.",
-            "image_url": "/images/projects/mika-appliances.jpg",
-            "live_url": "https://mikaappliances.com/?srsltid=AfmBOorL3v9refTzEitaNQOWT1HMIjSwrSnlY9xlNfUR-asvlbSYXiXC",
-            "created_at": "2026-02-12 08:05:19.474866",
-            "updated_at": "2026-02-12 08:05:19.474866",
-            "github_url": null,
-            "technologies": [
-                "Meteorjs",
-                "javascript",
-                "mongodb",
-                "daraja api",
-                "material ui",
-                "bootstrap",
-                "formik"
-            ],
-            "is_contributor": true
-        },
-        {
-            "id": "lnGjc8OIahnkCPhR1omNnWp1",
-            "title": "eTIMS API",
-            "slug": "etims-api",
-            "description": "eTIMS Integration connects directly with the Kenya Revenue Authority's eTIMS platform, allowing businesses to generate real-time, tax-compliant invoices across all 14 supported transaction types. It takes the manual hassle out of staying compliant with KRA's invoicing requirements, handling everything from request validation to response processing behind the scenes — so businesses can focus on running their operations instead of wrestling with tax paperwork. Every field is validated against KRA's schema before a transaction leaves the app.",
-            "image_url": "/images/projects/etims-api.jpg",
-            "live_url": null,
-            "created_at": "2026-03-28 07:39:14.072038",
-            "updated_at": "2026-03-28 07:39:14.072038",
-            "github_url": "https://github.com/abdallahshee/eTIMS",
-            "technologies": [
-                "React",
-                "NextJS",
-                "Tailwind CSS",
-                "Mantine UI",
-                "Zod",
-                "TypeScript",
-            ],
-            "is_contributor": false
-        },
-        {
-            "id": "lnqonhIahnerghR1omNn",
-            "title": "School Management Platform",
-            "slug": "school-management-platform",
-            "description": "This school management platform digitizes core school operations. It replaces paper-based student records and attendance tracking with a centralized system, giving administrators real-time visibility into attendance. It streamlines fee collection, tracking, and reconciliation, cutting manual bookkeeping and the burden of chasing outstanding balances. It also creates a direct channel between parents and teachers, improving transparency around student progress and reducing reliance on phone calls and paper notices. It also gives school leadership clear reporting for faster term-end reviews.",
-            "image_url": "/images/projects/saifullah.jpg",
-            "live_url": "https://saifullah-five.vercel.app",
-            "created_at": "2026-08-10 00:00:00.000000",
-            "updated_at": "2026-08-10 00:00:00.000000",
-            "github_url": "https://github.com/abdallahshee/saifullah",
-            "technologies": [
-                "React",
-                "Nextjs",
-                "Tailwind CSS",
-                "PostgreSQL",
-                "Drizzle ORM",
-                "Zod",
-                "Drizzle-zod",
-                "TypeScript"
-            ],
-            "is_contributor": false
-        },
-        // {
-        //     "id": "lluoeah8q6Y83o22jOQzr9rf",
-        //     "title": "Personal Portfolio",
-        //     "slug": "personal-portfolio",
-        //     "description": "This is my personal portfolio — a web app showcasing the real projects I have shipped, the skills I have sharpened along the way, and how I think about software development. If you are a client or employer, dig into my work and get a genuine feel for what I build — SaaS platforms, booking systems, school management apps, and custom software that solves real problems. You can also reach me directly from the site via email, phone, WhatsApp, LinkedIn, or GitHub. Every project listed here is real, shipped, and still live — not a tutorial clone or a throwaway demo.",
-        //     "image_url": "/images/projects/profile.jpg",
-        //     "live_url": "https://portfolio-git-main-abdallahshees-projects.vercel.app/",
-        //     "created_at": "2026-05-16 09:57:08.634873",
-        //     "updated_at": "2026-07-24 09:57:08.634873",
-        //     "github_url": "https://github.com/abdallahshee/portfolio",
-        //     "technologies": [
-        //         "React",
-        //         "Mantine UI",
-        //         "NextJS",
-        //         "Tailwind css",
-        //         "TypeScript"
-        //     ],
-        //     "is_contributor": false
-        // }
-    ]
+
+export const data = [
+  {
+    id: "csms-2026-001",
+    title: "Construction Site Operations Platform",
+    slug: "construction-site-operations-platform",
+    description:
+      "Managing a construction site involves coordinating workers, tracking machinery, monitoring material usage, and keeping accurate daily records. This platform brings these activities into one centralized system, helping site managers maintain visibility over ongoing work, account for resources, and make informed decisions. Foremen can record daily workforce attendance, machinery usage, and material consumption, while administrators can oversee multiple sites and review detailed reports. Automated PDF reporting reduces manual paperwork and makes site activities easier to track and account for.",
+    image_url: "/images/projects/construction-site.png",
+    live_url: "https://benchmark-6r5b.vercel.app",
+    created_at: "2026-11-28 00:00:00.000000",
+    updated_at: "2026-11-28 00:00:00.000000",
+    github_url: null,
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "React",
+      "PostgreSQL",
+      "Drizzle ORM",
+    ],
+    is_contributor: false,
+  },
+  {
+    id: "0zzEPEQAmVjNQ5AnrflSeE4V",
+    title: "Azone Appliances",
+    slug: "azone-appliances",
+    description:
+      "Buying home appliances can be difficult when customers have to visit multiple showrooms or contact sales teams to compare products and check availability. AZone addresses this by bringing products from multiple brands into one online shopping experience, allowing customers to explore appliances, compare options, and place orders conveniently. Integrated M-Pesa payments simplify checkout, while Google Maps helps customers find nearby physical stores. The platform also connects with the company's internal systems to keep product information, pricing, and stock availability synchronized across its catalog and showrooms.",
+    image_url: "/images/projects/azone-appliances.jpg",
+    live_url: "https://azone.co.ke/",
+    created_at: "2026-03-20 09:50:16.850651",
+    updated_at: "2026-03-20 09:50:16.850651",
+    github_url: null,
+    technologies: [
+      "Meteor.js",
+      "JavaScript",
+      "MongoDB",
+      "Daraja API",
+      "Material UI",
+    ],
+    is_contributor: true,
+  },
+  {
+    id: "7kHhlvCJ6VZT_DK9aIoKFAE2",
+    title: "Mika Appliances",
+    slug: "mika-appliances",
+    description:
+      "Customers often want to explore products, complete purchases, and find nearby showrooms without having to make repeated calls or visit stores in person. Mika eCommerce provides a convenient online shopping experience where customers can browse appliances, place orders, and pay through M-Pesa. An interactive store locator helps shoppers find physical showrooms, while integration with the company's internal systems keeps orders, payments, product information, and notifications coordinated. This creates a smoother buying experience while helping the business manage its online and physical sales operations.",
+    image_url: "/images/projects/mika-appliances.jpg",
+    live_url: "https://mikaappliances.com/?srsltid=AfmBOorL3v9refTzEitaNQOWT1HMIjSwrSnlY9xlNfUR-asvlbSYXiXC",
+    created_at: "2026-02-12 08:05:19.474866",
+    updated_at: "2026-02-12 08:05:19.474866",
+    github_url: null,
+    technologies: [
+      "Meteor.js",
+      "JavaScript",
+      "MongoDB",
+      "Daraja API",
+      "Material UI",
+    ],
+    is_contributor: true,
+  },
+  {
+    id: "lnGjc8OIahnkCPhR1omNnWp1",
+    title: "KRA eTIMS Integration",
+    slug: "kra-etims-integration",
+    description:
+      "Businesses using manual invoicing or disconnected billing systems can struggle to meet tax invoicing requirements and process transactions consistently. This integration connects business applications directly to the Kenya Revenue Authority's eTIMS platform, enabling them to generate tax-compliant invoices across all 14 supported transaction types. It handles request validation and response processing, helping reduce manual invoicing work, minimize submission errors, and make electronic tax invoicing part of the existing business workflow.",
+    image_url: "/images/projects/etims-api.jpg",
+    live_url: null,
+    created_at: "2026-03-28 07:39:14.072038",
+    updated_at: "2026-03-28 07:39:14.072038",
+    github_url: "https://github.com/abdallahshee/eTIMS",
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Zod",
+      "Tailwind CSS",
+    ],
+    is_contributor: false,
+  },
+  {
+    id: "lnqonhIahnerghR1omNn",
+    title: "School Management Platform",
+    slug: "school-management-platform",
+    description:
+      "Schools often manage student records, attendance, fee payments, and parent communication across separate registers and manual processes, making it difficult to maintain accurate records and keep everyone informed. This platform brings essential school operations into one system, helping administrators manage student information, monitor attendance, and track fee collections and outstanding balances. Teachers and parents have a more direct channel for sharing information about student progress, while school leadership gains clearer records and reports for monitoring operations and making timely decisions.",
+    image_url: "/images/projects/saifullah.jpg",
+    live_url: "https://saifullah-five.vercel.app",
+    created_at: "2026-08-10 00:00:00.000000",
+    updated_at: "2026-08-10 00:00:00.000000",
+    github_url: "https://github.com/abdallahshee/saifullah",
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "PostgreSQL",
+      "Drizzle ORM",
+    ],
+    is_contributor: false,
+  },
+];
