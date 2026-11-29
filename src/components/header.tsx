@@ -9,7 +9,6 @@ import {
   ActionIcon,
   Burger,
   Drawer,
-  Image,
   Stack,
   useComputedColorScheme,
   useMantineColorScheme,
