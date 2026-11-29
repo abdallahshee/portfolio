@@ -20,6 +20,7 @@ import Header from '@/components/header'
 import Footer from '@/components/footer'
 import ScrollToTop from '@/components/scroll-top'
 import { ScrollToTopOnRouteChange } from '@/components/scroll-top-on-route-chnage'
+import WhatsAppButton from '@/components/whatsapp-button'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -52,6 +53,8 @@ export const metadata: Metadata = {
     type: 'website',
   },
 }
+
+
 
 export default function RootLayout({
   children,
@@ -93,6 +96,7 @@ export default function RootLayout({
 
             <Footer />
           </div>
+          <WhatsAppButton />
         </MantineProvider>
       </body>
     </html>
