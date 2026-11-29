@@ -181,20 +181,20 @@ export default function Header() {
         padding="lg"
         title={
           <div className="flex items-center gap-3">
-            <Image
+            {/* <Image
               src="/images/projects/profile.jpg"
               alt="Abdallah Shee"
               radius="md"
               w={36}
               h={36}
               fit="cover"
-            />
+            /> */}
 
             <div>
               <Brand />
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              {/* <p className="text-xs text-slate-500 dark:text-slate-400">
                 Full-Stack Developer
-              </p>
+              </p> */}
             </div>
           </div>
         }
