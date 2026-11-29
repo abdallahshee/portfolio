@@ -15,7 +15,7 @@ const Brand = () => {
 
         <span className="mt-1.5 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">
           <span className="h-1.5 w-1.5 rounded-full bg-teal-500" />
-          Full-Stack Developer
+          Software Developer
         </span>
       </div>
     </div>
