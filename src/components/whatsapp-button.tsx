@@ -1,5 +1,5 @@
 const PHONE = '+254796515302' // replace with your number: international format, no +, spaces or leading 0
-const MESSAGE = "Hello Abdallah, I found your portfolio and I'd like to discuss a project."
+const MESSAGE = "Hello Abdallah, I came across your portfolio and have an opportunity I'd like to discuss with you."
 
 export default function WhatsAppButton() {
   const href = `https://wa.me/${PHONE}?text=${encodeURIComponent(MESSAGE)}`
