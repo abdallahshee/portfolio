@@ -24,7 +24,7 @@ import {
 import Brand from './brand'
 
 
-const resume = '/abdallah-resume.pdf'
+const resume = '/abdallah_software_engineer_resume.pdf'
 
 const navigationLinks = [
   { label: 'Home', href: '/' },
