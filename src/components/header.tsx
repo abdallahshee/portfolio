@@ -96,7 +96,7 @@ export default function Header() {
   const ResumeLink = ({ mobile = false }: { mobile?: boolean }) => (
     <a
       href={resume}
-      download="Abdallah-Shee-Resume.pdf"
+      download="abdallah_software_engineer_resume.pdf"
       className={
         mobile
           ? "flex w-full items-center justify-center gap-2 rounded-xl bg-teal-600 px-4 py-3 text-sm font-semibold text-white shadow-sm shadow-teal-600/20 transition-all hover:bg-teal-700 dark:bg-blue-600 dark:text-white dark:hover:bg-blue-500"
